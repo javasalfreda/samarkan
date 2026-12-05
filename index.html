@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Halaman ini tidak boleh menghubungi server mana pun: connect-src 'none' memblokir fetch, XHR, dan WebSocket. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+    <meta name="description" content="Samarkan NIK, nomor HP, rekening, dan data pribadi lain di teks atau file CSV, langsung di browser tanpa dikirim ke server.">
+    <title>Samarkan - penyamar data pribadi Indonesia</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 7H25V25H7ZM7 7L25 25M25 7L7 25' fill='none' stroke='%231D293B' stroke-width='2'/%3E%3Cg stroke='%231D293B' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='4' fill='%23fff'/%3E%3Ccircle cx='25' cy='7' r='4' fill='%23DAA74B'/%3E%3Ccircle cx='7' cy='25' r='4' fill='%23fff'/%3E%3Ccircle cx='25' cy='25' r='4' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="https://github.com/javasalfreda">
+            <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 7H25V25H7ZM7 7L25 25M25 7L7 25" fill="none" stroke="#1D293B" stroke-width="2"/><g stroke="#1D293B" stroke-width="2"><circle cx="7" cy="7" r="4" fill="#fff"/><circle cx="25" cy="7" r="4" fill="#DAA74B"/><circle cx="7" cy="25" r="4" fill="#fff"/><circle cx="25" cy="25" r="4" fill="#fff"/></g></svg>
+            <span>Javas Alfreda</span>
+        </a>
+        <nav class="topnav" aria-label="Navigasi">
+            <a href="#alat" aria-current="page">Alat</a>
+            <a href="https://github.com/javasalfreda/samarkan#jenis-data-yang-dikenali">Cara kerja</a>
+            <a href="https://github.com/javasalfreda/samarkan">Kode sumber</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1 class="wordmark" aria-label="Samarkan">Samar<span class="redacted" aria-hidden="true">kan</span></h1>
+            <p class="subtitle">Penyamar data pribadi Indonesia</p>
+            <p class="lede">Samarkan NIK, nomor HP, rekening, dan data pribadi lain di teks atau file CSV sebelum dibagikan. Deteksinya berbasis pola dan aturan, tanpa AI.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary btn-lg" href="#alat">Coba sekarang</a>
+                <a class="btn btn-outline btn-lg" href="https://github.com/javasalfreda/samarkan">
+                    <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 6L3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Lihat kode</span>
+                </a>
+            </div>
+            <p class="status"><span class="status-dot" aria-hidden="true"></span><span>Diproses <strong>100% di browser</strong>. Tidak ada data yang dikirim atau disimpan.</span></p>
+        </div>
+        <figure class="hero-art">
+            <svg class="lattice" viewBox="0 0 376 202" width="376" height="202" aria-hidden="true" focusable="false">
+<g stroke="#BBC1C4" stroke-width="1.2"><line x1="14" y1="14" x2="72" y2="14"/><line x1="14" y1="14" x2="14" y2="72"/><line x1="14" y1="14" x2="72" y2="72"/><line x1="72" y1="14" x2="14" y2="72"/><line x1="72" y1="14" x2="130" y2="14"/><line x1="72" y1="14" x2="72" y2="72"/><line x1="72" y1="14" x2="130" y2="72"/><line x1="130" y1="14" x2="72" y2="72"/><line x1="130" y1="14" x2="188" y2="14"/><line x1="130" y1="14" x2="130" y2="72"/><line x1="130" y1="14" x2="188" y2="72"/><line x1="188" y1="14" x2="130" y2="72"/><line x1="188" y1="14" x2="246" y2="14"/><line x1="188" y1="14" x2="188" y2="72"/><line x1="188" y1="14" x2="246" y2="72"/><line x1="246" y1="14" x2="188" y2="72"/><line x1="246" y1="14" x2="304" y2="14"/><line x1="246" y1="14" x2="246" y2="72"/><line x1="246" y1="14" x2="304" y2="72"/><line x1="304" y1="14" x2="246" y2="72"/><line x1="304" y1="14" x2="362" y2="14"/><line x1="304" y1="14" x2="304" y2="72"/><line x1="304" y1="14" x2="362" y2="72"/><line x1="362" y1="14" x2="304" y2="72"/><line x1="362" y1="14" x2="362" y2="72"/><line x1="14" y1="72" x2="72" y2="72"/><line x1="14" y1="72" x2="14" y2="130"/><line x1="14" y1="72" x2="72" y2="130"/><line x1="72" y1="72" x2="14" y2="130"/><line x1="72" y1="72" x2="130" y2="72"/><line x1="72" y1="72" x2="72" y2="130"/><line x1="72" y1="72" x2="130" y2="130"/><line x1="130" y1="72" x2="72" y2="130"/><line x1="130" y1="72" x2="188" y2="72"/><line x1="130" y1="72" x2="130" y2="130"/><line x1="130" y1="72" x2="188" y2="130"/><line x1="188" y1="72" x2="130" y2="130"/><line x1="188" y1="72" x2="246" y2="72"/><line x1="188" y1="72" x2="188" y2="130"/><line x1="188" y1="72" x2="246" y2="130"/><line x1="246" y1="72" x2="188" y2="130"/><line x1="246" y1="72" x2="304" y2="72"/><line x1="246" y1="72" x2="246" y2="130"/><line x1="246" y1="72" x2="304" y2="130"/><line x1="304" y1="72" x2="246" y2="130"/><line x1="304" y1="72" x2="362" y2="72"/><line x1="304" y1="72" x2="304" y2="130"/><line x1="304" y1="72" x2="362" y2="130"/><line x1="362" y1="72" x2="304" y2="130"/><line x1="362" y1="72" x2="362" y2="130"/><line x1="14" y1="130" x2="72" y2="130"/><line x1="14" y1="130" x2="14" y2="188"/><line x1="14" y1="130" x2="72" y2="188"/><line x1="72" y1="130" x2="14" y2="188"/><line x1="72" y1="130" x2="130" y2="130"/><line x1="72" y1="130" x2="72" y2="188"/><line x1="72" y1="130" x2="130" y2="188"/><line x1="130" y1="130" x2="72" y2="188"/><line x1="130" y1="130" x2="188" y2="130"/><line x1="130" y1="130" x2="130" y2="188"/><line x1="130" y1="130" x2="188" y2="188"/><line x1="188" y1="130" x2="130" y2="188"/><line x1="188" y1="130" x2="246" y2="130"/><line x1="188" y1="130" x2="188" y2="188"/><line x1="188" y1="130" x2="246" y2="188"/><line x1="246" y1="130" x2="188" y2="188"/><line x1="246" y1="130" x2="304" y2="130"/><line x1="246" y1="130" x2="246" y2="188"/><line x1="246" y1="130" x2="304" y2="188"/><line x1="304" y1="130" x2="246" y2="188"/><line x1="304" y1="130" x2="362" y2="130"/><line x1="304" y1="130" x2="304" y2="188"/><line x1="304" y1="130" x2="362" y2="188"/><line x1="362" y1="130" x2="304" y2="188"/><line x1="362" y1="130" x2="362" y2="188"/><line x1="14" y1="188" x2="72" y2="188"/><line x1="72" y1="188" x2="130" y2="188"/><line x1="130" y1="188" x2="188" y2="188"/><line x1="188" y1="188" x2="246" y2="188"/><line x1="246" y1="188" x2="304" y2="188"/><line x1="304" y1="188" x2="362" y2="188"/></g>
+<g stroke="#1D293B" stroke-width="2">
+<circle cx="14" cy="14" r="8.5" fill="#FFFFFF"/>
+<circle cx="72" cy="14" r="8.5" fill="#DAA74B"/>
+<circle cx="130" cy="14" r="8.5" fill="#FFFFFF"/>
+<circle cx="188" cy="14" r="8.5" fill="#FFFFFF"/>
+<circle cx="246" cy="14" r="8.5" fill="#FFFFFF"/>
+<circle cx="304" cy="14" r="8.5" fill="#FFFFFF"/>
+<circle cx="362" cy="14" r="8.5" fill="#FFFFFF"/>
+<circle cx="14" cy="72" r="8.5" fill="#FFFFFF"/>
+<circle cx="72" cy="72" r="8.5" fill="#FFFFFF"/>
+<circle cx="304" cy="72" r="8.5" fill="#FFFFFF"/>
+<circle cx="362" cy="72" r="8.5" fill="#DAA74B"/>
+<circle cx="14" cy="130" r="8.5" fill="#FFFFFF"/>
+<circle cx="72" cy="130" r="8.5" fill="#FFFFFF"/>
+<circle cx="130" cy="130" r="8.5" fill="#FFFFFF"/>
+<circle cx="246" cy="130" r="8.5" fill="#FFFFFF"/>
+<circle cx="304" cy="130" r="8.5" fill="#FFFFFF"/>
+<circle cx="362" cy="130" r="8.5" fill="#FFFFFF"/>
+<circle cx="14" cy="188" r="8.5" fill="#DAA74B"/>
+<circle cx="72" cy="188" r="8.5" fill="#FFFFFF"/>
+<circle cx="130" cy="188" r="8.5" fill="#FFFFFF"/>
+<circle cx="188" cy="188" r="8.5" fill="#FFFFFF"/>
+<circle cx="246" cy="188" r="8.5" fill="#FFFFFF"/>
+<circle cx="304" cy="188" r="8.5" fill="#DAA74B"/>
+<circle cx="362" cy="188" r="8.5" fill="#FFFFFF"/>
+</g>
+<rect x="112" y="57" width="152" height="30" rx="5" fill="#1D293B" transform="rotate(-1.5 188.0 72.0)"/>
+<rect x="172" y="117" width="50" height="26" rx="5" fill="#1D293B" transform="rotate(1 197.0 130.0)"/>
+</svg>
+            <figcaption>Simpul emas adalah data yang ditemukan; bar gelap adalah data yang disamarkan.</figcaption>
+        </figure>
+    </section>
+
+    <main class="page" id="alat">
+        <div class="mode-tabs" role="tablist" aria-label="Sumber data">
+            <button type="button" role="tab" id="tab-text" aria-controls="panel-text" aria-selected="true">Teks</button>
+            <button type="button" role="tab" id="tab-csv" aria-controls="panel-csv" aria-selected="false" tabindex="-1">File CSV</button>
+        </div>
+
+        <section class="controls" aria-label="Pengaturan">
+            <fieldset class="method">
+                <legend>Cara menyamarkan</legend>
+                <div class="method-options">
+                    <label class="method-option">
+                        <input type="radio" name="method" value="partial" checked>
+                        <span class="method-name">Sebagian</span>
+                        <span class="method-example">0812-****-*890</span>
+                    </label>
+                    <label class="method-option">
+                        <input type="radio" name="method" value="label">
+                        <span class="method-name">Label</span>
+                        <span class="method-example">[TELEPON_1]</span>
+                    </label>
+                    <label class="method-option">
+                        <input type="radio" name="method" value="fake">
+                        <span class="method-name">Data palsu</span>
+                        <span class="method-example">0800-5521-9043</span>
+                    </label>
+                </div>
+            </fieldset>
+            <fieldset class="types">
+                <legend>Jenis data yang dicari</legend>
+                <div id="type-chips" class="type-groups"></div>
+            </fieldset>
+        </section>
+
+        <section id="panel-text" class="panel" role="tabpanel" aria-labelledby="tab-text">
+            <div class="sheets">
+                <div class="sheet">
+                    <div class="sheet-head">
+                        <label for="input-text" class="sheet-title">Teks asli</label>
+                        <div class="sheet-actions">
+                            <button type="button" class="btn btn-quiet" id="load-sample">Isi contoh</button>
+                            <button type="button" class="btn btn-quiet" id="clear-text">Kosongkan</button>
+                        </div>
+                    </div>
+                    <textarea id="input-text" class="doc doc-input" spellcheck="false" placeholder="Tempel surat, catatan konsultasi, atau teks lain di sini."></textarea>
+                </div>
+                <div class="sheet">
+                    <div class="sheet-head">
+                        <h2 class="sheet-title">Hasil</h2>
+                        <div class="sheet-actions">
+                            <button type="button" class="btn btn-quiet" id="copy-output" disabled>Salin</button>
+                            <button type="button" class="btn btn-primary" id="download-output" disabled>Unduh .txt</button>
+                        </div>
+                    </div>
+                    <div id="output-text" class="doc doc-output" aria-live="polite"></div>
+                </div>
+            </div>
+            <div class="summary-row">
+                <div id="summary" class="summary" role="status"></div>
+                <p class="hint">Klik bagian yang disamarkan untuk mengembalikannya kalau itu ternyata bukan data pribadi.</p>
+            </div>
+        </section>
+
+        <section id="panel-csv" class="panel" role="tabpanel" aria-labelledby="tab-csv" hidden>
+            <div id="dropzone" class="dropzone">
+                <p class="dropzone-title">Pilih atau seret file CSV ke sini</p>
+                <p class="hint">File dibaca langsung di browser, tidak diunggah ke mana pun. Pemisah koma, titik koma, dan tab dikenali otomatis.</p>
+                <div class="dropzone-actions">
+                    <label class="btn btn-primary file-btn">
+                        <input type="file" id="csv-file" accept=".csv,.txt,text/csv">
+                        <span>Pilih file</span>
+                    </label>
+                    <button type="button" class="btn btn-quiet" id="load-sample-csv">Pakai contoh CSV</button>
+                </div>
+            </div>
+
+            <div id="csv-work" class="csv-work" hidden>
+                <div class="csv-head">
+                    <div>
+                        <h2 id="csv-name" class="csv-name"></h2>
+                        <p id="csv-info" class="hint"></p>
+                    </div>
+                    <div class="sheet-actions">
+                        <button type="button" class="btn btn-quiet" id="csv-reset">Ganti file</button>
+                        <button type="button" class="btn btn-primary" id="download-csv">Unduh CSV tersamarkan</button>
+                    </div>
+                </div>
+
+                <div class="csv-grid">
+                    <div class="csv-columns">
+                        <h3>Tindakan per kolom</h3>
+                        <table class="plan-table">
+                            <thead><tr><th scope="col">Kolom</th><th scope="col">Terdeteksi</th><th scope="col">Tindakan</th></tr></thead>
+                            <tbody id="csv-columns"></tbody>
+                        </table>
+                    </div>
+                    <div class="csv-preview">
+                        <div class="preview-head">
+                            <h3>Pratinjau 10 baris pertama</h3>
+                            <div class="mini-tabs" role="tablist" aria-label="Versi pratinjau">
+                                <button type="button" role="tab" id="preview-masked" aria-selected="true">Hasil</button>
+                                <button type="button" role="tab" id="preview-original" aria-selected="false" tabindex="-1">Asli</button>
+                            </div>
+                        </div>
+                        <div class="table-scroll" tabindex="0">
+                            <table id="csv-preview" class="data-table"></table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p id="csv-error" class="error" role="alert" hidden></p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Selalu periksa ulang hasilnya sebelum dibagikan. Samarkan membantu, bukan menjamin anonimisasi.</p>
+        <p>Dibuat oleh <a href="https://github.com/javasalfreda">Javas Alfreda</a> &middot; <a href="https://github.com/javasalfreda/samarkan">Kode sumber</a></p>
+    </footer>
+
+    <script src="assets/samarkan-core.js"></script>
+    <script src="assets/app.js"></script>
+</body>
+</html>

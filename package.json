@@ -1,0 +1,11 @@
+{
+  "name": "samarkan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Samarkan data pribadi Indonesia (NIK, nomor HP, rekening, dll.) di teks dan CSV, langsung di browser tanpa AI dan tanpa server.",
+  "scripts": {
+    "test": "node --test",
+    "evaluate": "node tests/evaluate.js"
+  },
+  "license": "MIT"
+}
